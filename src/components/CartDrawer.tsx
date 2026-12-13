@@ -267,14 +267,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               {/* Checkout Action Button */}
               <button
                 onClick={onCheckout}
-                className="w-full py-3.5 bg-[#ff5355] hover:bg-[#ff3b3e] text-white font-bold text-sm rounded-xl transition-all shadow-lg shadow-[#ff5355]/25 flex items-center justify-center gap-2 cursor-pointer font-['Space_Grotesk']"
+                className="w-full py-3.5 bg-[#ff5355] hover:bg-[#ff3b3e] text-white font-bold text-sm rounded-xl transition-colors shadow-lg shadow-[#ff5355]/25 flex items-center justify-center gap-2 cursor-pointer font-['Space_Grotesk']"
               >
                 <span>Iniciar Compra</span>
                 <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
               </button>
 
               <a
-                href={`https://wa.me/541138226627?text=Hola!%20Quiero%20finalizar%20mi%20pedido%20de%20Cstore.3d%20por%20$${subtotal.toLocaleString(
+                href={`https://wa.me/541138226627?text=Hola!%20Quiero%20finalizar%20mi%20pedido%20de%20Cstore.3d%20por%20.utm_source=cstore3d&utm_medium=whatsapp&utm_campaign=impresion3d-lanzamiento$${subtotal.toLocaleString(
                   'es-AR'
                 )}`}
                 target="_blank"
@@ -291,3 +291,4 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     </div>
   );
 };
+

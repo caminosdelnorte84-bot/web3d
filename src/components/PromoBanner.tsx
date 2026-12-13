@@ -24,7 +24,7 @@ export const PromoBanner: React.FC<PromoBannerProps> = ({ onOpenMayorista }) => 
 
         <div className="flex flex-wrap items-center gap-3 shrink-0">
           <a
-            href="https://wa.me/541138226627?text=Hola!%20Quisiera%20solicitar%20la%20lista%20de%20precios%20mayorista%20de%20Cstore.3d"
+            href="https://wa.me/541138226627?text=Hola!%20Quisiera%20solicitar%20la%20lista%20de%20precios%20mayorista%20de%20Cstore.3d%20.utm_source=cstore3d&utm_medium=whatsapp&utm_campaign=tools-artesano-lanzamiento"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 px-5 py-3 bg-[#4edea3] hover:bg-[#38cb8f] text-[#003824] font-semibold text-xs sm:text-sm rounded-lg transition-colors cursor-pointer whitespace-nowrap"
@@ -45,3 +45,4 @@ export const PromoBanner: React.FC<PromoBannerProps> = ({ onOpenMayorista }) => 
     </section>
   );
 };
+

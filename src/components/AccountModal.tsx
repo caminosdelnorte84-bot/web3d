@@ -89,7 +89,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({ isOpen, onClose }) =
               </div>
               <button
                 type="submit"
-                className="w-full py-2.5 bg-[#ff5355] hover:bg-[#ff3b3e] text-white font-bold text-xs rounded-xl transition-all cursor-pointer font-['Space_Grotesk']"
+                className="w-full py-2.5 bg-[#ff5355] hover:bg-[#ff3b3e] text-white font-bold text-xs rounded-xl transition-colors cursor-pointer font-['Space_Grotesk']"
               >
                 Ingresar a Mi Cuenta
               </button>

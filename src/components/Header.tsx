@@ -214,7 +214,7 @@ export const Header: React.FC<HeaderProps> = ({
               onKeyDown={handleKeyDown}
               placeholder="Buscá figuras, mates 3D, macetas, soportes..."
               aria-label="Buscar productos 3D"
-              className="w-full h-10 pl-10 pr-20 bg-[#151922] rounded-lg text-[13px] text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:ring-1 focus:ring-[#FF4D52] border border-[#242B38] focus:border-[#FF4D52] transition-all"
+              className="w-full h-10 pl-10 pr-20 bg-[#151922] rounded-lg text-[13px] text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:ring-1 focus:ring-[#FF4D52] border border-[#242B38] focus:border-[#FF4D52] transition-colors"
             />
             {searchQuery && (
               <button

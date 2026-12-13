@@ -30,7 +30,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
     .map((p) => `• ${p.name} ($${p.price.toLocaleString('es-AR')})`)
     .join('\n');
   const shareUrl = `https://wa.me/?text=${encodeURIComponent(
-    `¡Mirá mi lista de deseos en Cstore.3d!\n\n${itemsList}\n\nTotal: $${totalValue.toLocaleString('es-AR')}`
+    `¡Mirá mi lista de deseos en Cstore.3d!\n\n.utm_source=cstore3d&utm_medium=whatsapp&utm_campaign=impresion3d-lanzamiento\n\n${itemsList}\n\nTotal: $${totalValue.toLocaleString('es-AR')}`
   )}`;
 
   return (
@@ -38,7 +38,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className="absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity"
+        className="absolute inset-0 bg-black/70 backdrop-blur-sm transition-colors"
       />
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
@@ -190,7 +190,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
 
               <button
                 onClick={onAddAllToCart}
-                className="w-full py-3 bg-[#ff5355] hover:bg-[#ff3b3e] text-white font-bold text-xs sm:text-sm rounded-xl transition-all shadow-lg shadow-[#ff5355]/25 flex items-center justify-center gap-2 cursor-pointer font-['Space_Grotesk']"
+                className="w-full py-3 bg-[#ff5355] hover:bg-[#ff3b3e] text-white font-bold text-xs sm:text-sm rounded-xl transition-colors shadow-lg shadow-[#ff5355]/25 flex items-center justify-center gap-2 cursor-pointer font-['Space_Grotesk']"
               >
                 <span className="material-symbols-outlined text-[18px]">shopping_bag</span>
                 <span>Agregar Todos al Carrito</span>
@@ -212,3 +212,4 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
     </div>
   );
 };
+

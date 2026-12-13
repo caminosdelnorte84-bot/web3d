@@ -83,10 +83,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
           {/* Direct WhatsApp CTA */}
           <a
-            href="https://wa.me/541138226627?text=Hola%20Cstore.3d!%20Tengo%20una%20consulta%20técnica%20sobre%20impresión%203D"
+            href="https://wa.me/541138226627?text=Hola%20Cstore.3d!%20Tengo%20una%20consulta%20técnica%20sobre%20impresión%203D .utm_source=cstore3d&utm_medium=whatsapp&utm_campaign=sublimacion-tazas"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-3 bg-[#4edea3] hover:bg-[#38cb8f] text-[#003824] font-bold rounded-xl flex items-center justify-center gap-2 transition-all font-['Space_Grotesk']"
+            className="w-full py-3 bg-[#4edea3] hover:bg-[#38cb8f] text-[#003824] font-bold rounded-xl flex items-center justify-center gap-2 transition-colors font-['Space_Grotesk']"
           >
             <span className="material-symbols-outlined text-[20px]">chat</span>
             <span>Chatear por WhatsApp (+54 9 11 3822-6627)</span>
@@ -96,3 +96,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
     </div>
   );
 };
+
+
+
+
+

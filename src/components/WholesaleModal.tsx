@@ -23,7 +23,7 @@ export const WholesaleModal: React.FC<WholesaleModalProps> = ({ isOpen, onClose 
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-colors"
       />
 
       {/* Modal Dialog */}
@@ -127,13 +127,13 @@ export const WholesaleModal: React.FC<WholesaleModalProps> = ({ isOpen, onClose 
               <div className="pt-2 flex flex-col sm:flex-row gap-3">
                 <button
                   type="submit"
-                  className="flex-1 py-3 bg-[#00E599] hover:bg-[#00c984] text-[#002113] font-bold text-xs sm:text-sm rounded-xl transition-all cursor-pointer font-['Space_Grotesk'] shadow-lg"
+                  className="flex-1 py-3 bg-[#00E599] hover:bg-[#00c984] text-[#002113] font-bold text-xs sm:text-sm rounded-xl transition-colors cursor-pointer font-['Space_Grotesk'] shadow-lg"
                 >
                   Solicitar Catálogo Mayorista PDF
                 </button>
 
                 <a
-                  href={`https://wa.me/541138226627?text=Hola%20Cstore.3d!%20Quisiera%20solicitar%20la%20lista%20de%20precios%20mayoristas%20para%20mi%20local`}
+                  href={`https://wa.me/541138226627?text=Hola%20Cstore.3d!%20Quisiera%20solicitar%20la%20lista%20de%20precios%20mayoristas%20para%20mi%20local%20.utm_source=cstore3d&utm_medium=whatsapp&utm_campaign=tools-artesano-lanzamiento`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="py-3 px-4 bg-[#282E3A] hover:bg-[#333538] text-[#4edea3] font-semibold text-xs rounded-xl transition-colors flex items-center justify-center gap-2 border border-[#3A4356]"

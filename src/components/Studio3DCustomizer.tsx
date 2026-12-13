@@ -216,7 +216,8 @@ export const Studio3DCustomizer: React.FC<Studio3DCustomizerProps> = ({
       `• Color: ${selectedColor}\n` +
       `• Cantidad: ${quantity} u.\n` +
       `• Presupuesto estimado: $${pricing.totalPrice.toLocaleString('es-AR')}` +
-      (notes ? `\n• Notas: ${notes}` : '')
+      (notes ? `\n• Notas: ${notes}` : '') +
+      `&utm_source=cstore3d&utm_medium=whatsapp&utm_campaign=impresion3d-lanzamiento`
   );
 
   return (
@@ -608,3 +609,9 @@ export const Studio3DCustomizer: React.FC<Studio3DCustomizerProps> = ({
     </section>
   );
 };
+
+
+
+
+
+

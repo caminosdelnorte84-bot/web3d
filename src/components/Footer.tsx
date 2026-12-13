@@ -109,7 +109,7 @@ export const Footer: React.FC<FooterProps> = ({
                 call
               </span>
               <a
-                href="https://wa.me/541138226627"
+                href="https://wa.me/541138226627?utm_source=cstore3d&utm_medium=whatsapp&utm_campaign=impresion3d-lanzamiento"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-white transition-colors font-mono"

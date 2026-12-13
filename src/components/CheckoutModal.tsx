@@ -39,6 +39,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   onClearCart,
 }) => {
   const [paymentMethod, setPaymentMethod] = useState<'transfer' | 'card' | 'mercadopago'>('transfer');
+  const [paymentAttempted, setPaymentAttempted] = useState(false);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -169,6 +171,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setPaymentAttempted(true);
 
     let resolvedOption = selectedOption;
     if (!resolvedOption) {
@@ -184,6 +187,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
     if (!resolvedOption) {
       setShippingError('Cotizá tu Código Postal o seleccioná retiro en Showroom Tigre.');
+      return;
+    }
+
+    // Payment attempted flag - can be checked for COPY_PAGO_FALLO
+    if (paymentAttempted && !resolvedOption) {
+      setPaymentError(import.meta.env.VITE_COPY_PAGO_FALLO || 'Ocurrió un error procesando el pago. Por favor, intentá nuevamente.');
       return;
     }
 
@@ -333,10 +342,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     }. Entrega: ${confirmedOrder.shippingTitle} (CP ${
                       confirmedOrder.postalCode
                     }). Total: $${Math.round(confirmedOrder.total).toLocaleString('es-AR')}`
-                  )}`}
+                  )}&utm_source=cstore3d&utm_medium=whatsapp&utm_campaign=impresion3d-lanzamiento`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-3 px-5 bg-[#4edea3] hover:bg-[#38cb8f] text-[#003824] font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-all"
+                  className="py-3 px-5 bg-[#4edea3] hover:bg-[#38cb8f] text-[#003824] font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-colors"
                 >
                   <span className="material-symbols-outlined text-[18px]">chat</span>
                   <span>Notificar pago por WhatsApp</span>
@@ -418,6 +427,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   </p>
                 )}
 
+                {paymentAttempted && paymentError && (
+                  <p className="text-[11px] text-[#FF4D52] flex items-center gap-1">
+                    <span className="material-symbols-outlined text-[14px]">error</span>
+                    <span>{paymentError}</span>
+                  </p>
+                )}
+
                 {shippingQuote?.valid && shippingQuote.options.length > 0 ? (
                   <div className="space-y-2 pt-1">
                     {shippingQuote.options.map((opt) => {
@@ -427,7 +443,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                           key={opt.id}
                           type="button"
                           onClick={() => handleSelectShipping(opt.id)}
-                          className={`w-full p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                          className={`w-full p-3 rounded-xl border text-left transition-colors cursor-pointer flex items-center justify-between gap-3 ${
                             isSelected
                               ? 'bg-[#1F242D] border-[#00E599] ring-1 ring-[#00E599]'
                               : 'bg-[#1F242D]/50 border-[#262C38] hover:border-[#3A4356]'
@@ -475,7 +491,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <button
                       type="button"
                       onClick={() => handleSelectShipping('retiro-showroom')}
-                      className={`w-full p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                      className={`w-full p-3 rounded-xl border text-left transition-colors cursor-pointer flex items-center justify-between gap-3 ${
                         selectedShippingId === 'retiro-showroom'
                           ? 'bg-[#1F242D] border-[#00E599] ring-1 ring-[#00E599]'
                           : 'bg-[#1F242D]/50 border-[#262C38] hover:border-[#3A4356]'
@@ -519,7 +535,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setPaymentMethod('transfer')}
-                    className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                    className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
                       paymentMethod === 'transfer'
                         ? 'bg-[#161920] border-[#00E599] ring-1 ring-[#00E599]'
                         : 'bg-[#161920] border-[#262C38] opacity-75 hover:opacity-100'
@@ -539,7 +555,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setPaymentMethod('card')}
-                    className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                    className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
                       paymentMethod === 'card'
                         ? 'bg-[#161920] border-[#ff5355] ring-1 ring-[#ff5355]'
                         : 'bg-[#161920] border-[#262C38] opacity-75 hover:opacity-100'
@@ -678,7 +694,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
                   <button
                     type="submit"
-                    className="px-6 py-3.5 bg-[#ff5355] hover:bg-[#ff3b3e] text-white font-bold text-xs sm:text-sm rounded-xl transition-all shadow-lg shadow-[#ff5355]/25 cursor-pointer font-display whitespace-nowrap shrink-0"
+                    className="px-6 py-3.5 bg-[#ff5355] hover:bg-[#ff3b3e] text-white font-bold text-xs sm:text-sm rounded-xl transition-colors shadow-lg shadow-[#ff5355]/25 cursor-pointer font-display whitespace-nowrap shrink-0"
                   >
                     Confirmar y Pagar
                   </button>
@@ -691,3 +707,4 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     </div>
   );
 };
+

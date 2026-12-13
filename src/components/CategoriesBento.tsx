@@ -60,7 +60,7 @@ export const CategoriesBento: React.FC<CategoriesBentoProps> = ({ onSelectCatego
             key={cat.slug}
             type="button"
             onClick={() => onSelectCategory(cat.slug)}
-            className="relative h-72 rounded-xl overflow-hidden group bg-[#151922] p-5 flex flex-col justify-end text-left border border-[#242B38] hover:border-[#364054] transition-all cursor-pointer"
+            className="relative h-72 rounded-xl overflow-hidden group bg-[#151922] p-5 flex flex-col justify-end text-left border border-[#242B38] hover:border-[#364054] transition-colors cursor-pointer"
           >
             <div
               className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"

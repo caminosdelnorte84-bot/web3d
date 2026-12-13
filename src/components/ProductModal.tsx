@@ -11,8 +11,8 @@ import {
 interface ProductModalProps {
   product: Product | null;
   onClose: () => void;
-  onAddToCart: (product: Product, quantity: number, selectedColor?: string) => void;
-  onDirectBuy: (product: Product, quantity: number, selectedColor?: string) => void;
+  onAddToCart: (product: Product, quantity: number, selectedColor?: string, selectedSize?: string) => void;
+  onDirectBuy: (product: Product, quantity: number, selectedColor?: string, selectedSize?: string) => void;
   isFavorite?: boolean;
   onToggleFavorite?: (product: Product) => void;
 }
@@ -27,6 +27,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 }) => {
   const [quantity, setQuantity] = useState(1);
   const [selectedColor, setSelectedColor] = useState<string | undefined>(undefined);
+  const [selectedSize, setSelectedSize] = useState<string | undefined>(undefined);
   const [addedToast, setAddedToast] = useState(false);
   const [postalInput, setPostalInput] = useState('');
   const [quotedPostalCode, setQuotedPostalCode] = useState('');
@@ -37,6 +38,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
     setAddedToast(false);
     setSelectedColor(
       product?.colors && product.colors.length > 0 ? product.colors[0] : undefined
+    );
+    setSelectedSize(
+      product?.sizes && product.sizes.length > 0 ? product.sizes[0] : undefined
     );
     const saved = getSavedPostalCode();
     setPostalInput(saved);
@@ -58,7 +62,15 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   const transferPrice = product.price * 0.85;
 
   const handleAdd = () => {
-    onAddToCart(product, quantity, selectedColor);
+    if (!selectedColor && product.colors && product.colors.length > 0) {
+      setShippingError(import.meta.env.VITE_COPY_TALLE_REQUERIDO || 'Por favor, elegí un color para el producto.');
+      return;
+    }
+    if (!selectedSize && product.sizes && product.sizes.length > 0) {
+      setShippingError(import.meta.env.VITE_COPY_TALLE_REQUERIDO || 'Por favor, elegí un talle para el producto.');
+      return;
+    }
+    onAddToCart(product, quantity, selectedColor, selectedSize);
     setAddedToast(true);
     setTimeout(() => setAddedToast(false), 2000);
   };
@@ -95,7 +107,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           <button
             type="button"
             onClick={() => onToggleFavorite?.(product)}
-            className={`w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer border border-[#3A4356] shadow ${
+            className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer border border-[#3A4356] shadow ${
               isFavorite
                 ? 'bg-[#ff5355] text-white hover:bg-[#ff3b3e] scale-105'
                 : 'bg-[#161920]/80 text-[#94A3B8] hover:text-[#ff5355] hover:bg-[#161920]'
@@ -213,13 +225,38 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                     key={c}
                     type="button"
                     onClick={() => setSelectedColor(c)}
-                    className={`px-2.5 py-1 text-xs rounded-md border transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 text-xs rounded-md border transition-colors cursor-pointer ${
                       selectedColor === c
                         ? 'bg-[#ff5355] text-white border-[#ff5355] font-bold'
                         : 'bg-[#161920] text-[#94A3B8] border-[#3A4356] hover:text-white'
                     }`}
                   >
                     {c}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Size selection if product has sizes */}
+          {product.sizes && product.sizes.length > 0 && (
+            <div className="mt-4 pt-3 border-t border-[#262C38]">
+              <span className="text-xs font-semibold text-white block mb-1.5">
+                Elegí el talle:
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {product.sizes.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => setSelectedSize(s)}
+                    className={`px-2.5 py-1 text-xs rounded-md border transition-colors cursor-pointer ${
+                      selectedSize === s
+                        ? 'bg-[#00E599] text-[#151921] border-[#00E599] font-bold'
+                        : 'bg-[#161920] text-[#94A3B8] border-[#3A4356] hover:text-white'
+                    }`}
+                  >
+                    {s}
                   </button>
                 ))}
               </div>
@@ -369,8 +406,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
               <button
                 type="button"
-                onClick={() => onDirectBuy(product, quantity, selectedColor)}
-                className="py-3 bg-[#ff5355] hover:bg-[#ff3b3e] text-white text-xs font-bold rounded-xl transition-all shadow-lg shadow-[#ff5355]/25 flex items-center justify-center gap-1.5 cursor-pointer font-display"
+                onClick={() => onDirectBuy(product, quantity, selectedColor, selectedSize)}
+                className="py-3 bg-[#ff5355] hover:bg-[#ff3b3e] text-white text-xs font-bold rounded-xl transition-colors shadow-lg shadow-[#ff5355]/25 flex items-center justify-center gap-1.5 cursor-pointer font-display"
               >
                 <span className="material-symbols-outlined text-[18px]">shopping_bag</span>
                 <span>Comprar Ya</span>
@@ -380,7 +417,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             <a
               href={`https://wa.me/541138226627?text=Hola!%20Quería%20consultar%20por%20${encodeURIComponent(
                 product.name
-              )}%20($${product.price.toLocaleString('es-AR')})`}
+              )}%20($${product.price.toLocaleString('es-AR')})%20.utm_source=cstore3d&utm_medium=whatsapp&utm_campaign=neurodivergentes-lanzamiento`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-2 bg-[#161920] hover:bg-[#282E3A] text-[#4edea3] text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5 border border-[#262C38]"

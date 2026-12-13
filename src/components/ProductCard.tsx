@@ -4,7 +4,7 @@ import { ProductImage } from './ProductImage.tsx';
 
 interface ProductCardProps {
   product: Product;
-  onAddToCart: (product: Product) => void;
+  onAddToCart: (product: Product, quantity: number, selectedColor?: string, selectedSize?: string) => void;
   onQuickView: (product: Product) => void;
   isFavorite?: boolean;
   onToggleFavorite?: (product: Product) => void;
@@ -18,7 +18,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   onToggleFavorite,
 }) => {
   return (
-    <article className="flex flex-col bg-[#151922] rounded-xl p-3 border border-[#242B38] hover:border-[#364054] group hover:-translate-y-0.5 transition-all duration-200">
+    <article className="flex flex-col bg-[#151922] rounded-xl p-3 border border-[#242B38] hover:border-[#364054] group hover:-translate-y-0.5 transition-colors duration-200">
       {/* 1:1 Image Frame */}
       <div
         onClick={() => onQuickView(product)}
@@ -37,7 +37,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             e.stopPropagation();
             onToggleFavorite?.(product);
           }}
-          className={`absolute top-2 right-2 z-20 w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer backdrop-blur-md border ${
+          className={`absolute top-2 right-2 z-20 w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer backdrop-blur-md border ${
             isFavorite
               ? 'bg-[#FF4D52] text-white border-[#FF4D52]'
               : 'bg-[#0B0D11]/80 text-[#94A3B8] border-[#364054] hover:text-[#FF4D52]'
@@ -96,7 +96,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
       {/* Buy Button */}
       <button
-        onClick={() => onAddToCart(product)}
+        onClick={() => onAddToCart(product, 1, undefined, undefined)}
         className="mt-auto w-full py-2 px-3 bg-[#232A3A] hover:bg-[#FF4D52] text-[#F8FAFC] text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
         type="button"
       >

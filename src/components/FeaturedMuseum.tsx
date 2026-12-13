@@ -43,7 +43,7 @@ export const FeaturedMuseum: React.FC<FeaturedMuseumProps> = ({
         {museumProducts.map((item) => (
           <article
             key={item.id}
-            className="bg-[#151922] rounded-xl overflow-hidden flex flex-col border border-[#242B38] hover:border-[#364054] group transition-all"
+            className="bg-[#151922] rounded-xl overflow-hidden flex flex-col border border-[#242B38] hover:border-[#364054] group transition-colors"
           >
             <div
               onClick={() => onQuickView(item)}
@@ -60,7 +60,7 @@ export const FeaturedMuseum: React.FC<FeaturedMuseumProps> = ({
                   e.stopPropagation();
                   onToggleFavorite?.(item);
                 }}
-                className={`absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer backdrop-blur-md border ${
+                className={`absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer backdrop-blur-md border ${
                   isFavorite(item.id)
                     ? 'bg-[#FF4D52] text-white border-[#FF4D52]'
                     : 'bg-[#0B0D11]/80 text-[#94A3B8] border-[#364054] hover:text-[#FF4D52]'
@@ -119,7 +119,7 @@ export const FeaturedMuseum: React.FC<FeaturedMuseumProps> = ({
                 <a
                   href={`https://wa.me/541138226627?text=Hola!%20Me%20interesa%20la%20pieza%20de%20museo%20${encodeURIComponent(
                     item.name
-                  )}%20($${item.price.toLocaleString('es-AR')})`}
+                  )}%20($${item.price.toLocaleString('es-AR')})}&utm_source=cstore3d&utm_medium=whatsapp&utm_campaign=impresion3d-lanzamiento`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 bg-[#232A3A] hover:bg-[#2E374C] text-[#4edea3] rounded-lg transition-colors border border-[#364054] flex items-center justify-center shrink-0"
@@ -139,7 +139,7 @@ export const FeaturedMuseum: React.FC<FeaturedMuseumProps> = ({
         {deskProducts.map((mini) => (
           <article
             key={mini.id}
-            className="p-3 bg-[#151922] rounded-xl flex flex-col border border-[#242B38] hover:border-[#364054] group hover:-translate-y-0.5 transition-all duration-200"
+            className="p-3 bg-[#151922] rounded-xl flex flex-col border border-[#242B38] hover:border-[#364054] group hover:-translate-y-0.5 transition-colors duration-200"
           >
             <div
               onClick={() => onQuickView(mini)}
@@ -151,7 +151,7 @@ export const FeaturedMuseum: React.FC<FeaturedMuseumProps> = ({
                   e.stopPropagation();
                   onToggleFavorite?.(mini);
                 }}
-                className={`absolute top-2 right-2 z-20 w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer backdrop-blur-md border ${
+                className={`absolute top-2 right-2 z-20 w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer backdrop-blur-md border ${
                   isFavorite(mini.id)
                     ? 'bg-[#FF4D52] text-white border-[#FF4D52]'
                     : 'bg-[#0B0D11]/80 text-[#94A3B8] border-[#364054] hover:text-[#FF4D52]'
@@ -196,3 +196,8 @@ export const FeaturedMuseum: React.FC<FeaturedMuseumProps> = ({
     </section>
   );
 };
+
+
+
+
+

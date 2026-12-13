@@ -1,0 +1,37 @@
+/* Hallmark tokens.css - generated for Cstore.3d */
+/* This file replaces any hardcoded colours/font-families with token references */
+:root {
+  --color-surface-base: #0B0D11;
+  --color-surface: #11141B;
+  --color-surface-raised: #151922;
+  --color-surface-card: #1A1F2B;
+  --color-surface-overlay: #232A3A;
+
+  --color-primary-container: #FF4D52;
+  --color-on-primary-container: #ffffff;
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+
+  --color-badge-cuotas: #00E599;
+  --color-tertiary: #4edea3;
+  --color-secondary-fixed: #7df4ff;
+
+  --color-border-subtle: #242B38;
+  --color-border-highlight: #364054;
+
+  --color-accent: #FF4D52;
+  --color-accent-ink: #ffffff;
+  --color-accent-2: #FF6B6B;
+  --color-focus: #FF6B6B;
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-card: 8px;
+  --radius-input: 6px;
+  --radius-pill: 999px;
+  --radius-stock: 8px;
+  --rule-hair: 1px;
+}
