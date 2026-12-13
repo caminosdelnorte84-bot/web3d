@@ -1,0 +1,6 @@
+{
+  "name": "Cstore.3d - Tienda de Impresión 3D y Coleccionables",
+  "description": "Laboratorio boutique de impresión 3D, figuras a gran escala, mates térmicos poliméricos y accesorios gaming en alta resolución.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
